@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F4F6FC;
+    color: #0F2460;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5 { font-family: 'Sora', sans-serif; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #EEF2FF; }
+  ::-webkit-scrollbar-thumb { background: #1A3C8F; border-radius: 3px; }
+}
+
+@layer components {
+  .sc-card { @apply bg-white rounded-2xl shadow-sm border border-blue-50 p-6; }
+  .sc-btn-primary { @apply bg-sc-blue text-white font-semibold px-6 py-3 rounded-xl hover:bg-sc-blue-dark transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0; }
+  .sc-btn-yellow { @apply bg-sc-yellow text-sc-blue-dark font-semibold px-6 py-3 rounded-xl hover:bg-sc-yellow-dark transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5; }
+  .sc-input { @apply w-full border border-blue-100 rounded-xl px-4 py-3 text-sc-blue-dark bg-white focus:outline-none focus:ring-2 focus:ring-sc-blue-light focus:border-transparent transition-all duration-200 text-sm placeholder:text-blue-300; }
+  .sc-label { @apply block text-xs font-semibold text-sc-blue uppercase tracking-wider mb-1.5; }
+  .badge { @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold; }
+  .step-dot { @apply w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300; }
+  .sidebar-link { @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer; }
+  .sidebar-link:hover { @apply bg-white/10 text-white; }
+  .sidebar-link.active { @apply bg-sc-yellow text-sc-blue-dark shadow-md; }
+  .stat-card { @apply sc-card flex flex-col gap-2 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-default; }
+  .glass-card { @apply bg-white/80 backdrop-blur-sm rounded-2xl border border-white/60 shadow-lg; }
+  .upload-zone { border: 2px dashed #93C5FD; @apply rounded-xl p-4 text-center cursor-pointer transition-all duration-200; }
+  .upload-zone:hover { border-color: #1A3C8F; background: rgba(26,60,143,0.03); }
+}
+
+@layer utilities {
+  .text-gradient { background: linear-gradient(135deg, #1A3C8F, #3A6DD8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .text-gradient-gold { background: linear-gradient(135deg, #E0B000, #F5C518, #FFD94D); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .bg-mesh { background: radial-gradient(ellipse at 10% 20%, rgba(58,109,216,0.12) 0%, transparent 50%), radial-gradient(ellipse at 90% 80%, rgba(245,197,24,0.08) 0%, transparent 50%), #F4F6FC; }
+  .card-hover { @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg; }
+}
+
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+@keyframes fadeSlideUp { 0% { opacity: 0; transform: translateY(24px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes scaleIn { 0% { opacity: 0; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.animate-fade-slide-up { animation: fadeSlideUp 0.5s ease-out both; }
+.animate-scale-in { animation: scaleIn 0.4s ease-out both; }
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+
+.shimmer-bg { background: linear-gradient(90deg, #f0f4ff 25%, #dce6ff 50%, #f0f4ff 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+.progress-bar-inner { transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
