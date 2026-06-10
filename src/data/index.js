@@ -155,4 +155,6 @@ export const MOCK_USERS = [
   { id: 1, name: 'Admin User', email: 'admin@skillcircle.in', password: 'admin123', role: 'admin', avatar: 'AU' },
   { id: 2, name: 'Rahul Mehta', email: 'rahul@skillcircle.in', password: 'rahul123', role: 'counsellor', avatar: 'RM', city: 'Delhi' },
   { id: 3, name: 'Sneha Gupta', email: 'sneha@skillcircle.in', password: 'sneha123', role: 'counsellor', avatar: 'SG', city: 'Mumbai' },
+  { id: 4, name: 'Rohan Verma', email: 'rohan@gmail.com', password: 'rohan123', role: 'student', avatar: 'RV' },
+  { id: 5, name: 'Ananya Singh', email: 'ananya@gmail.com', password: 'ananya123', role: 'student', avatar: 'AS' },
 ];
